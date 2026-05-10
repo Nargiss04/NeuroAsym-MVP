@@ -1,3 +1,12 @@
+import os
+import urllib.request
+
+MODEL_URL = "https://huggingface.co/Nargismail/neuroasym-resnet18/resolve/main/neuroasym_resnet18.pth"
+MODEL_PATH = "neuroasym_resnet18.pth"
+
+if not os.path.exists(MODEL_PATH):
+    urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+
 import streamlit as st
 import torch
 import torch.nn as nn
